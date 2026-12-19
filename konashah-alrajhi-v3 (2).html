@@ -1,0 +1,827 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>كناشة الراجحي للفوائد العلمية</title>
+  <style>
+    :root {
+      --bg: #f1f5f2;
+      --bg-soft: #f7faf8;
+      --card: #ffffff;
+      --ink: #192821;
+      --muted: #586a61;
+      --accent: #1e5642;
+      --accent-soft: #e4f0ea;
+      --accent-border: #c2dcd0;
+      --gold: #b89432;
+      --border: #d3e0d9;
+      --danger: #b53d44;
+      --danger-bg: #fdf0f1;
+    }
+
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: "Tahoma", "Segoe UI", "Arial", sans-serif;
+      background: linear-gradient(180deg, #e7f0eb 0%, #f3f7f4 48%, #eef4f0 100%);
+      color: var(--ink);
+      line-height: 1.78;
+      min-height: 100vh;
+    }
+
+    header {
+      background: linear-gradient(135deg, #133b2d 0%, #1e5642 60%, #2a6d55 100%);
+      border-bottom: 3px solid var(--gold);
+      padding: 22px 16px;
+      box-shadow: 0 6px 20px rgba(19, 59, 45, 0.16);
+    }
+    header .wrap {
+      max-width: 1080px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 14px;
+    }
+    header h1 {
+      margin: 0;
+      font-size: 22px;
+      color: #ffffff;
+      letter-spacing: 0.2px;
+    }
+    header p {
+      margin: 4px 0 0;
+      font-size: 13px;
+      color: #dfeee6;
+    }
+    .mode-pill {
+      display: inline-block;
+      margin-top: 7px;
+      padding: 3px 12px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: bold;
+      background: rgba(255, 255, 255, 0.16);
+      border: 1px solid rgba(255, 255, 255, 0.32);
+      color: #ffffff;
+    }
+
+    .container {
+      max-width: 1080px;
+      margin: 22px auto 52px;
+      padding: 0 14px;
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 18px;
+    }
+    @media (min-width: 880px) {
+      .container.pen-open {
+        grid-template-columns: 360px 1fr;
+        align-items: start;
+      }
+    }
+
+    .panel {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 18px;
+      box-shadow: 0 8px 22px rgba(25, 65, 50, 0.06);
+    }
+    .panel h2 {
+      margin: 0 0 12px;
+      font-size: 16px;
+      color: var(--accent);
+      border-bottom: 1px solid #e4ece7;
+      padding-bottom: 8px;
+    }
+
+    label {
+      display: block;
+      font-size: 13px;
+      color: #263d33;
+      margin: 11px 0 5px;
+      font-weight: bold;
+    }
+    input, select, textarea {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1px solid #c6d8cf;
+      border-radius: 10px;
+      font-family: inherit;
+      font-size: 14px;
+      background: var(--bg-soft);
+      color: var(--ink);
+      outline: none;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+    input:focus, select:focus, textarea:focus {
+      border-color: #2a6d55;
+      background: #ffffff;
+      box-shadow: 0 0 0 3px rgba(42, 109, 85, 0.14);
+    }
+    textarea {
+      min-height: 120px;
+      resize: vertical;
+    }
+
+    .btns {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 12px;
+    }
+    button {
+      border: 0;
+      border-radius: 10px;
+      padding: 10px 14px;
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: bold;
+      cursor: pointer;
+      transition: transform 0.08s ease, background 0.15s ease;
+    }
+    button:active { transform: scale(0.98); }
+    .btn-primary {
+      background: linear-gradient(135deg, #23634c, #194a38);
+      color: #fff;
+      border: 1px solid #194a38;
+    }
+    .btn-primary:hover {
+      background: linear-gradient(135deg, #1d5440, #143d2e);
+    }
+    .btn-gold {
+      background: linear-gradient(135deg, #d7b75c, #b89432);
+      color: #16231d;
+      border: 1px solid #a58227;
+    }
+    .btn-secondary {
+      background: #eaf2ed;
+      color: #1b4435;
+      border: 1px solid #c9dcd1;
+    }
+    .btn-secondary:hover {
+      background: #dce9e1;
+    }
+    header .btn-secondary {
+      background: rgba(255, 255, 255, 0.16);
+      color: #ffffff;
+      border: 1px solid rgba(255, 255, 255, 0.34);
+    }
+    header .btn-secondary:hover {
+      background: rgba(255, 255, 255, 0.26);
+    }
+    .btn-danger {
+      background: var(--danger-bg);
+      color: var(--danger);
+      border: 1px solid #efc6ca;
+    }
+
+    .cat-manager {
+      margin-top: 16px;
+      padding-top: 14px;
+      border-top: 1px solid #e4ece7;
+    }
+    .cat-add-row {
+      display: flex;
+      gap: 8px;
+      margin-top: 6px;
+    }
+    .cat-add-row input { flex: 1; }
+    .cat-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 10px;
+    }
+    .chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      border: 1px solid var(--accent-border);
+      font-size: 12px;
+      color: var(--accent);
+    }
+    .chip button {
+      background: transparent;
+      color: var(--danger);
+      padding: 0 2px;
+      font-size: 14px;
+      border: 0;
+    }
+
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+    .toolbar input, .toolbar select {
+      flex: 1 1 180px;
+      margin: 0;
+    }
+    .stats {
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    .cards {
+      display: grid;
+      gap: 14px;
+    }
+    .entry {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-right: 5px solid var(--accent);
+      border-radius: 14px;
+      padding: 16px 18px;
+      box-shadow: 0 6px 16px rgba(25, 65, 50, 0.05);
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+    .entry:hover {
+      border-color: #b4cec1;
+      box-shadow: 0 8px 20px rgba(25, 65, 50, 0.09);
+    }
+    .entry-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 8px;
+    }
+    .badge {
+      background: var(--accent-soft);
+      border: 1px solid var(--accent-border);
+      color: var(--accent);
+      padding: 3px 11px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: bold;
+    }
+    .meta {
+      font-size: 12px;
+      color: var(--muted);
+    }
+    .entry-title {
+      margin: 4px 0 8px;
+      font-size: 18px;
+      color: #14372a;
+    }
+    .entry-body {
+      margin: 0 0 12px;
+      white-space: pre-line;
+      font-size: 15px;
+      color: #22352c;
+      line-height: 1.88;
+    }
+    .entry-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+    }
+    .entry-actions button {
+      padding: 7px 11px;
+      font-size: 12px;
+    }
+
+    .pen-only { display: none; }
+    body.pen-mode .pen-only { display: block; }
+    body.pen-mode .pen-only-inline { display: inline-flex; }
+    .pen-only-inline { display: none; }
+
+    /* نافذة معاينة الصورة */
+    #imgModal {
+      position: fixed;
+      inset: 0;
+      background: rgba(16, 38, 29, 0.62);
+      backdrop-filter: blur(2px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 9999;
+    }
+    .modal-box {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      max-width: 760px;
+      width: 100%;
+      padding: 16px;
+      text-align: center;
+      box-shadow: 0 16px 40px rgba(16, 38, 29, 0.25);
+    }
+    .modal-box img {
+      max-width: 100%;
+      height: auto;
+      border-radius: 10px;
+      display: block;
+      margin: 0 auto 12px;
+      border: 1px solid var(--border);
+    }
+    .modal-box a {
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 10px 16px;
+      border-radius: 10px;
+      font-size: 13px;
+      font-weight: bold;
+    }
+
+    @media print {
+      header .btns, .pen-panel, .toolbar, .entry-actions, #imgModal { display: none !important; }
+      body { background: #fff; color: #000; }
+      .container, .container.pen-open { display: block; max-width: 100%; }
+      .entry { background: #fff; color: #000; border: 1px solid #ccc; box-shadow: none; }
+      .entry-title, .entry-body { color: #000; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wrap">
+      <div>
+        <h1>كناشة الراجحي للفوائد العلمية</h1>
+        <p>وسام علي هائل الراجحي — كناشة خاصة (العلوم الشرعية والسيرة والقيم والآداب)</p>
+        <span class="mode-pill" id="modeBadge">وضع المطالعة</span>
+      </div>
+      <div class="btns" style="margin:0;">
+        <button type="button" class="btn-gold" onclick="togglePenMode()" id="penToggleBtn">قلم الفوائد</button>
+        <button type="button" class="btn-secondary pen-only-inline" onclick="exportJSON()">حفظ نسخة احتياطية</button>
+        <button type="button" class="btn-secondary pen-only-inline" onclick="document.getElementById('importFile').click()">استعادة نسخة</button>
+        <button type="button" class="btn-secondary" onclick="window.print()">طباعة / PDF</button>
+        <input type="file" id="importFile" accept=".json" style="display:none" onchange="importJSON(event)" />
+      </div>
+    </div>
+  </header>
+
+  <main class="container" id="mainContainer">
+    <section class="panel pen-panel pen-only">
+      <h2 id="formTitle">تقييد فائدة جديدة</h2>
+      <form id="entryForm" onsubmit="saveEntry(event)">
+        <input type="hidden" id="entryId" />
+
+        <label for="title">العنوان / المسألة</label>
+        <input id="title" required placeholder="مثال: مراعاة الوقف والابتداء عند الجمع" />
+
+        <label for="category">التصنيف</label>
+        <select id="category"></select>
+
+        <label for="source">المصدر / المرجع</label>
+        <input id="source" placeholder="مثال: النشر في القراءات العشر - لابن الجزري" />
+
+        <label for="content">نص الفائدة</label>
+        <textarea id="content" required placeholder="اكتب الفائدة أو القيمة أو الموقف من السيرة هنا..."></textarea>
+
+        <div class="btns">
+          <button type="submit" class="btn-gold">حفظ الفائدة</button>
+          <button type="button" class="btn-secondary" onclick="resetForm()">تفريغ الحقول</button>
+        </div>
+      </form>
+
+      <div class="cat-manager">
+        <h2>إدارة المواضيع والتصنيفات</h2>
+        <div class="cat-add-row">
+          <input id="newCategoryInput" placeholder="أضف موضوعاً جديداً (مثل: الفقه، السيرة)" />
+          <button type="button" class="btn-primary" onclick="addCategory()">إضافة</button>
+        </div>
+        <div class="cat-chips" id="categoryChips"></div>
+      </div>
+    </section>
+
+    <section>
+      <div class="panel" style="margin-bottom:14px;">
+        <div class="toolbar">
+          <input id="searchInput" oninput="renderEntries()" placeholder="ابحث في العناوين أو النصوص أو المصادر..." />
+          <select id="filterCategory" onchange="renderEntries()"></select>
+        </div>
+        <div class="stats" id="statsText"></div>
+      </div>
+      <div class="cards" id="entriesList"></div>
+    </section>
+  </main>
+
+  <div id="imgModal" onclick="if(event.target===this) closeModal()">
+    <div class="modal-box">
+      <img id="imgPreviewEl" alt="معاينة بطاقة الفائدة" />
+      <p class="meta" style="margin:0 0 10px;">إذا لم يبدأ التحميل تلقائياً على الجوال، اضغط مطولاً على الصورة واختر «تنزيل الصورة».</p>
+      <div class="btns" style="justify-content:center;margin:0;">
+        <a id="imgDownloadBtn" class="btn-gold" download="فائدة.png">تنزيل الصورة PNG</a>
+        <button type="button" class="btn-secondary" onclick="closeModal()">إغلاق</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const ENTRIES_KEY = "konashah_alrajhi_private_entries_v4";
+    const CATS_KEY = "konashah_alrajhi_private_cats_v4";
+    const PEN_KEY = "konashah_alrajhi_private_pen_v4";
+    const PEN_CODE = "1431";
+
+    const defaultCategories = [
+      "القرآن الكريم",
+      "علم القراءات",
+      "التجويد",
+      "التفسير",
+      "الحديث",
+      "التوحيد",
+      "السيرة النبوية",
+      "قيم",
+      "آداب",
+      "فوائد"
+    ];
+
+    const defaultEntries = [
+      {
+        id: "1",
+        title: "مراعاة الوقف والابتداء عند الجمع",
+        category: "علم القراءات",
+        source: "النشر في القراءات العشر - لابن الجزري",
+        content: "وبلغني عن شيخ شيوخنا الأستاذ بدر الدين محمد بن بُضحان رحمه الله، وكان كثير التدبير، أنَّ شخصاً كان يجتمع عليه، فقرأ: {تَبَّتْ يَدَا أَبِي}، ووقف وأخذ يعيدُها حتى يستوفيَ مراتب المدِّ، فقال له: يستأهلُ الذي أبرزَ مثلكَ."
+      },
+      {
+        id: "2",
+        title: "الفرق بين التلاوة والتدبر",
+        category: "القرآن الكريم",
+        source: "مداخل علوم القرآن",
+        content: "التلاوة تتبع اللفظ وإقامة حروفه، والتدبر يتوجه إلى استحضار المعنى والعمل به."
+      },
+      {
+        id: "3",
+        title: "مراتب التفخيم",
+        category: "التجويد",
+        source: "متن الجزرية وشروحه",
+        content: "تتفاوت حروف الاستعلاء في درجة التفخيم بحسب حركتها ومرتبتها، وأقواها المفتوح وبعده ألف."
+      },
+      {
+        id: "4",
+        title: "ضابط التفسير بالمأثور",
+        category: "التفسير",
+        source: "أصول التفسير",
+        content: "يُقدّم تفسير القرآن بالقرآن، ثم بالسنة الصحيحة، ثم بأقوال الصحابة رضي الله عنهم."
+      },
+      {
+        id: "5",
+        title: "تقييد العلم بالكتابة",
+        category: "فوائد",
+        source: "قواعد المذاكرة",
+        content: "الفائدة العابرة إن لم تُقيّد ضاعت، وتنظيمها في أبواب يجعل الرجوع إليها سريعاً ومثمراً."
+      }
+    ];
+
+    function loadCategories() {
+      try {
+        const raw = localStorage.getItem(CATS_KEY);
+        if (!raw) {
+          localStorage.setItem(CATS_KEY, JSON.stringify(defaultCategories));
+          return [...defaultCategories];
+        }
+        const parsed = JSON.parse(raw);
+        return Array.isArray(parsed) && parsed.length ? parsed : [...defaultCategories];
+      } catch {
+        return [...defaultCategories];
+      }
+    }
+
+    function saveCategories(cats) {
+      localStorage.setItem(CATS_KEY, JSON.stringify(cats));
+    }
+
+    function renderCategories() {
+      const cats = loadCategories();
+      const select = document.getElementById("category");
+      const filter = document.getElementById("filterCategory");
+      const currentCat = select.value;
+      const currentFilter = filter.value || "الكل";
+
+      select.innerHTML = cats.map(c => `<option value="${escapeHtml(c)}">${escapeHtml(c)}</option>`).join("");
+      filter.innerHTML = `<option value="الكل">كل التصنيفات (${cats.length})</option>` +
+        cats.map(c => `<option value="${escapeHtml(c)}">${escapeHtml(c)}</option>`).join("");
+
+      if (cats.includes(currentCat)) select.value = currentCat;
+      if (currentFilter === "الكل" || cats.includes(currentFilter)) filter.value = currentFilter;
+
+      const chips = document.getElementById("categoryChips");
+      chips.innerHTML = cats.map(c => `
+        <span class="chip">
+          ${escapeHtml(c)}
+          <button type="button" title="حذف التصنيف" onclick="deleteCategory('${escapeJs(c)}')">×</button>
+        </span>
+      `).join("");
+    }
+
+    function addCategory() {
+      if (!isPenMode()) return;
+      const input = document.getElementById("newCategoryInput");
+      const name = input.value.trim();
+      if (!name) return;
+      const cats = loadCategories();
+      if (!cats.includes(name)) {
+        cats.push(name);
+        saveCategories(cats);
+        renderCategories();
+        document.getElementById("category").value = name;
+      }
+      input.value = "";
+    }
+
+    function deleteCategory(name) {
+      if (!isPenMode()) return;
+      const cats = loadCategories();
+      if (cats.length <= 1) return alert("يجب بقاء تصنيف واحد على الأقل.");
+      saveCategories(cats.filter(c => c !== name));
+      renderCategories();
+      renderEntries();
+    }
+
+    function loadEntries() {
+      try {
+        const raw = localStorage.getItem(ENTRIES_KEY);
+        if (!raw) {
+          localStorage.setItem(ENTRIES_KEY, JSON.stringify(defaultEntries));
+          return [...defaultEntries];
+        }
+        const parsed = JSON.parse(raw);
+        return Array.isArray(parsed) ? parsed : [...defaultEntries];
+      } catch {
+        return [...defaultEntries];
+      }
+    }
+
+    function saveEntries(list) {
+      localStorage.setItem(ENTRIES_KEY, JSON.stringify(list));
+    }
+
+    function isPenMode() {
+      return localStorage.getItem(PEN_KEY) === "1";
+    }
+
+    function applyPenUI() {
+      const open = isPenMode();
+      document.body.classList.toggle("pen-mode", open);
+      document.getElementById("mainContainer").classList.toggle("pen-open", open);
+      document.getElementById("modeBadge").textContent = open
+        ? "وضع قلم الفوائد (إضافة وتعديل)"
+        : "وضع المطالعة";
+      document.getElementById("penToggleBtn").textContent = open
+        ? "العودة للمطالعة"
+        : "قلم الفوائد";
+    }
+
+    function togglePenMode() {
+      if (isPenMode()) {
+        localStorage.setItem(PEN_KEY, "0");
+        applyPenUI();
+        renderEntries();
+        return;
+      }
+      const code = prompt("أدخل رمز قلم الفوائد:");
+      if (code === PEN_CODE) {
+        localStorage.setItem(PEN_KEY, "1");
+        applyPenUI();
+        renderEntries();
+      } else if (code !== null) {
+        alert("الرمز غير صحيح.");
+      }
+    }
+
+    function saveEntry(e) {
+      e.preventDefault();
+      if (!isPenMode()) return;
+      const id = document.getElementById("entryId").value || String(Date.now());
+      const item = {
+        id,
+        title: document.getElementById("title").value.trim(),
+        category: document.getElementById("category").value,
+        source: document.getElementById("source").value.trim() || "غير محدد",
+        content: document.getElementById("content").value.trim()
+      };
+      const list = loadEntries();
+      const idx = list.findIndex(x => x.id === id);
+      if (idx >= 0) list[idx] = item; else list.unshift(item);
+      saveEntries(list);
+      resetForm();
+      renderEntries();
+    }
+
+    function editEntry(id) {
+      if (!isPenMode()) return;
+      const item = loadEntries().find(x => x.id === id);
+      if (!item) return;
+      document.getElementById("entryId").value = item.id;
+      document.getElementById("title").value = item.title;
+      const cats = loadCategories();
+      if (!cats.includes(item.category)) {
+        cats.push(item.category);
+        saveCategories(cats);
+        renderCategories();
+      }
+      document.getElementById("category").value = item.category;
+      document.getElementById("source").value = item.source;
+      document.getElementById("content").value = item.content;
+      document.getElementById("formTitle").textContent = "تعديل الفائدة";
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function deleteEntry(id) {
+      if (!isPenMode()) return;
+      if (!confirm("هل تريد حذف هذه الفائدة من الكناشة؟")) return;
+      saveEntries(loadEntries().filter(x => x.id !== id));
+      renderEntries();
+    }
+
+    function resetForm() {
+      document.getElementById("entryForm").reset();
+      document.getElementById("entryId").value = "";
+      document.getElementById("formTitle").textContent = "تقييد فائدة جديدة";
+    }
+
+    function exportEntryAsImage(id) {
+      const item = loadEntries().find(x => x.id === id);
+      if (!item) return;
+
+      const canvas = document.createElement("canvas");
+      canvas.width = 1080;
+      canvas.height = 720;
+      const ctx = canvas.getContext("2d");
+
+      // خلفية خضراء هادئة ومريحة للعين
+      const grad = ctx.createLinearGradient(0, 0, canvas.width, canvas.height);
+      grad.addColorStop(0, "#e6f0ea");
+      grad.addColorStop(1, "#f4f8f5");
+      ctx.fillStyle = grad;
+      ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+      // البطاقة الداخلية
+      ctx.fillStyle = "#ffffff";
+      ctx.fillRect(46, 46, canvas.width - 92, canvas.height - 92);
+
+      // شريط أخضر جانبي مع لمسة ذهبية علوية
+      ctx.fillStyle = "#1e5642";
+      ctx.fillRect(canvas.width - 62, 46, 16, canvas.height - 92);
+      ctx.fillStyle = "#b89432";
+      ctx.fillRect(46, 46, canvas.width - 92, 6);
+
+      ctx.strokeStyle = "#cde0d5";
+      ctx.lineWidth = 2;
+      ctx.strokeRect(46, 46, canvas.width - 92, canvas.height - 92);
+
+      ctx.textAlign = "right";
+      ctx.direction = "rtl";
+
+      ctx.fillStyle = "#1e5642";
+      ctx.font = "bold 26px Tahoma, Arial, sans-serif";
+      ctx.fillText("كناشة الراجحي للفوائد العلمية  |  " + item.category, canvas.width - 98, 120);
+
+      ctx.fillStyle = "#14372a";
+      ctx.font = "bold 40px Tahoma, Arial, sans-serif";
+      ctx.fillText(item.title, canvas.width - 98, 196);
+
+      ctx.fillStyle = "#22352c";
+      ctx.font = "28px Tahoma, Arial, sans-serif";
+      wrapText(ctx, item.content, canvas.width - 98, 270, canvas.width - 210, 46);
+
+      ctx.fillStyle = "#586a61";
+      ctx.font = "22px Tahoma, Arial, sans-serif";
+      ctx.fillText("المصدر: " + item.source, canvas.width - 98, canvas.height - 92);
+
+      const dataUrl = canvas.toDataURL("image/png");
+      const filename = `فائدة-${item.title.slice(0, 24).replace(/\s+/g, "_")}.png`;
+      document.getElementById("imgPreviewEl").src = dataUrl;
+      const dl = document.getElementById("imgDownloadBtn");
+      dl.href = dataUrl;
+      dl.download = filename;
+      document.getElementById("imgModal").style.display = "flex";
+    }
+
+    function closeModal() {
+      document.getElementById("imgModal").style.display = "none";
+    }
+
+    function wrapText(ctx, text, x, y, maxWidth, lineHeight) {
+      const paragraphs = String(text).split("\n");
+      let curY = y;
+      for (const p of paragraphs) {
+        const words = p.split(" ");
+        let line = "";
+        for (const w of words) {
+          const test = line ? line + " " + w : w;
+          if (ctx.measureText(test).width > maxWidth && line) {
+            ctx.fillText(line, x, curY);
+            line = w;
+            curY += lineHeight;
+          } else {
+            line = test;
+          }
+        }
+        ctx.fillText(line, x, curY);
+        curY += lineHeight * 1.25;
+      }
+    }
+
+    function exportJSON() {
+      const payload = {
+        categories: loadCategories(),
+        entries: loadEntries()
+      };
+      const blob = new Blob([JSON.stringify(payload, null, 2)], { type: "application/json" });
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = "konashah-alrajhi-backup.json";
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+    }
+
+    function importJSON(event) {
+      const file = event.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        try {
+          const data = JSON.parse(reader.result);
+          if (Array.isArray(data)) {
+            saveEntries(data.map(({ id, title, category, source, content }) => ({ id, title, category, source, content })));
+          } else {
+            if (Array.isArray(data.categories) && data.categories.length) saveCategories(data.categories);
+            if (Array.isArray(data.entries)) {
+              saveEntries(data.entries.map(({ id, title, category, source, content }) => ({ id, title, category, source, content })));
+            }
+          }
+          renderCategories();
+          renderEntries();
+          alert("تمت استعادة النسخة بنجاح.");
+        } catch {
+          alert("ملف النسخة الاحتياطية غير صالح.");
+        }
+      };
+      reader.readAsText(file);
+    }
+
+    function copyText(id) {
+      const item = loadEntries().find(x => x.id === id);
+      if (!item) return;
+      const txt = `${item.title} (${item.category})\n${item.content}\nالمصدر: ${item.source}`;
+      if (navigator.clipboard?.writeText) {
+        navigator.clipboard.writeText(txt).then(() => alert("تم نسخ النص."));
+      } else {
+        prompt("انسخ النص:", txt);
+      }
+    }
+
+    function renderEntries() {
+      const pen = isPenMode();
+      const q = document.getElementById("searchInput").value.trim().toLowerCase();
+      const cat = document.getElementById("filterCategory").value;
+      const all = loadEntries();
+      const filtered = all.filter(item => {
+        const matchCat = cat === "الكل" || item.category === cat;
+        const hay = `${item.title} ${item.content} ${item.source} ${item.category}`.toLowerCase();
+        return matchCat && (!q || hay.includes(q));
+      });
+
+      document.getElementById("statsText").textContent =
+        `المعروض: ${filtered.length} من أصل ${all.length} فائدة محفوظة على جهازك`;
+
+      document.getElementById("entriesList").innerHTML = filtered.map(item => `
+        <article class="entry">
+          <div class="entry-top">
+            <span class="badge">${escapeHtml(item.category)}</span>
+            <span class="meta">المصدر: ${escapeHtml(item.source)}</span>
+          </div>
+          <h3 class="entry-title">${escapeHtml(item.title)}</h3>
+          <p class="entry-body">${escapeHtml(item.content)}</p>
+          <div class="entry-actions">
+            <button type="button" class="btn-primary" onclick="exportEntryAsImage('${item.id}')">تحويل لصورة PNG</button>
+            <button type="button" class="btn-secondary" onclick="copyText('${item.id}')">نسخ النص</button>
+            ${pen ? `<button type="button" class="btn-secondary" onclick="editEntry('${item.id}')">تعديل</button>` : ""}
+            ${pen ? `<button type="button" class="btn-danger" onclick="deleteEntry('${item.id}')">حذف</button>` : ""}
+          </div>
+        </article>
+      `).join("") || `<div class="panel">لا توجد فوائد مطابقة للبحث.</div>`;
+    }
+
+    function escapeHtml(str) {
+      return String(str).replace(/[&<>"']/g, m => ({
+        "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+      }[m]));
+    }
+
+    function escapeJs(str) {
+      return String(str).replace(/\\/g, "\\\\").replace(/'/g, "\\'");
+    }
+
+    renderCategories();
+    applyPenUI();
+    renderEntries();
+  </script>
+</body>
+</html>
